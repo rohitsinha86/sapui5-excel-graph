@@ -1,0 +1,23 @@
+.excelGraphApp .sapMShellBar {
+    background-color: var(--sapShellColor);
+}
+
+.workbookPanel {
+    padding: 1rem;
+}
+
+.dataTableContainer {
+    padding: 1rem;
+}
+
+.worksheetSelector {
+    margin-bottom: 1rem;
+}
+
+.actionToolbar {
+    margin-bottom: 0.5rem;
+}
+
+.chartTablePanel {
+    margin-top: 1rem;
+}

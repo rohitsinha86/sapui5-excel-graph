@@ -1,0 +1,13 @@
+<mvc:View
+    controllerName="sapui5.excelgraph.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+
+    <App id="appContainer" class="excelGraphApp">
+        <pages>
+            <!-- Filled by Router -->
+        </pages>
+    </App>
+
+</mvc:View>

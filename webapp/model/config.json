@@ -1,0 +1,24 @@
+{
+    "azure": {
+        "clientId": "<YOUR_AZURE_CLIENT_ID>",
+        "tenantId": "<YOUR_AZURE_TENANT_ID>",
+        "redirectUri": "http://localhost:8080/index.html"
+    },
+    "sharepoint": {
+        "hostname": "<YOUR_TENANT>.sharepoint.com",
+        "sitePath": "/sites/<YOUR_SITE_NAME>"
+    },
+    "graph": {
+        "baseUrl": "https://graph.microsoft.com/v1.0",
+        "scopes": [
+            "Files.ReadWrite",
+            "Sites.ReadWrite.All"
+        ]
+    },
+    "excel": {
+        "defaultRange": "A1:Z500"
+    },
+    "integrationSuite": {
+        "syncEndpoint": "https://<YOUR_CPI_TENANT>.integrationsuite.cfapps.<REGION>.hana.ondemand.com/http/excel-to-jira-sync"
+    }
+}

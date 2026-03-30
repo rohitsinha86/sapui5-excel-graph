@@ -1,0 +1,248 @@
+<mvc:View
+    controllerName="sapui5.excelgraph.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout">
+
+    <Page id="mainPage" showHeader="false" enableScrolling="true" busy="{app>/busy}" busyIndicatorDelay="0">
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Title text="{i18n>appTitle}" />
+                </contentLeft>
+            </Bar>
+        </customHeader>
+
+        <content>
+            <!-- ShellBar -->
+            <f:ShellBar
+                id="shellBar"
+                title="{i18n>appTitle}"
+                secondTitle="{i18n>appSubtitle}"
+                showCopilot="false"
+                showSearch="false"
+                showNotifications="false"
+                showProductSwitcher="false"
+                homeIcon="sap-icon://excel-attachment"
+                avatarPressed=".onAvatarPress">
+                <f:profile>
+                    <Avatar
+                        id="userAvatar"
+                        initials="{= ${app>/userName} ? ${app>/userName}.substring(0,2).toUpperCase() : '?'}"
+                        displaySize="XS" />
+                </f:profile>
+                <f:additionalContent>
+                    <Button
+                        id="btnLogin"
+                        text="{i18n>login}"
+                        type="Emphasized"
+                        icon="sap-icon://person-placeholder"
+                        visible="{= !${app>/isLoggedIn}}"
+                        press=".onLogin" />
+                    <Button
+                        id="btnLogout"
+                        text="{i18n>logout}"
+                        type="Transparent"
+                        icon="sap-icon://log"
+                        visible="{app>/isLoggedIn}"
+                        press=".onLogout" />
+                </f:additionalContent>
+            </f:ShellBar>
+
+            <!-- Main Content — only visible when logged in -->
+            <VBox id="mainContent" visible="{app>/isLoggedIn}" class="sapUiSmallMargin">
+
+                <!-- Step 1: Select Drive & Workbook -->
+                <Panel
+                    id="panelWorkbookSelect"
+                    headerText="{i18n>selectWorkbook}"
+                    expandable="true"
+                    expanded="true"
+                    class="sapUiSmallMarginBottom">
+                    <VBox class="workbookPanel">
+                        <HBox alignItems="Center" class="sapUiSmallMarginBottom">
+                            <Button
+                                id="btnLoadSite"
+                                text="{i18n>connectSharePoint}"
+                                type="Emphasized"
+                                icon="sap-icon://connected"
+                                press=".onConnectSharePoint"
+                                class="sapUiSmallMarginEnd" />
+                            <Select
+                                id="selectDrive"
+                                items="{app>/drives}"
+                                change=".onDriveChange"
+                                forceSelection="false"
+                                class="sapUiSmallMarginEnd"
+                                width="15rem">
+                                <core:Item key="{app>id}" text="{app>name}" />
+                            </Select>
+                            <Button
+                                id="btnSelectWorkbook"
+                                text="{i18n>browseWorkbooks}"
+                                icon="sap-icon://open-folder"
+                                press=".onBrowseWorkbooks"
+                                class="sapUiSmallMarginEnd" />
+                            <Text
+                                id="txtSelectedWorkbook"
+                                text="{= ${app>/selectedWorkbook} ? ${app>/selectedWorkbook} : ''}"
+                                class="sapUiSmallMarginBegin" />
+                        </HBox>
+                    </VBox>
+                </Panel>
+
+                <!-- Step 2: Worksheet and Range -->
+                <Panel
+                    id="panelWorksheet"
+                    headerText="{i18n>worksheetData}"
+                    expandable="true"
+                    expanded="true"
+                    visible="{= !!${app>/selectedItemId}}"
+                    class="sapUiSmallMarginBottom">
+                    <VBox class="dataTableContainer">
+                        <HBox alignItems="Center" class="worksheetSelector">
+                            <Label text="{i18n>worksheet}" class="sapUiSmallMarginEnd" />
+                            <Select
+                                id="selectWorksheet"
+                                items="{app>/worksheets}"
+                                selectedKey="{app>/selectedSheet}"
+                                change=".onWorksheetChange"
+                                forceSelection="false"
+                                width="12rem"
+                                class="sapUiSmallMarginEnd">
+                                <core:Item key="{app>name}" text="{app>name}" />
+                            </Select>
+                            <Label text="{i18n>range}" class="sapUiSmallMarginEnd" />
+                            <Input
+                                id="inputRange"
+                                value="{app>/range}"
+                                width="8rem"
+                                placeholder="A1:Z500"
+                                class="sapUiSmallMarginEnd" />
+                            <Button
+                                id="btnReadData"
+                                text="{i18n>readData}"
+                                type="Emphasized"
+                                icon="sap-icon://refresh"
+                                press=".onReadData"
+                                class="sapUiSmallMarginEnd" />
+                            <Button
+                                id="btnUpdateData"
+                                text="{i18n>updateData}"
+                                type="Accept"
+                                icon="sap-icon://save"
+                                press=".onUpdateData" />
+                        </HBox>
+
+                        <!-- Dynamic Data Table -->
+                        <Table
+                            id="dataTable"
+                            items="{app>/rangeData}"
+                            growing="true"
+                            growingThreshold="50"
+                            sticky="ColumnHeaders"
+                            alternateRowColors="true"
+                            mode="None"
+                            class="sapUiSmallMarginTop">
+                            <headerToolbar>
+                                <OverflowToolbar>
+                                    <Title text="{i18n>excelData}" />
+                                    <ToolbarSpacer />
+                                    <Button
+                                        id="btnSyncToJira"
+                                        text="{i18n>syncToJira}"
+                                        type="Emphasized"
+                                        icon="sap-icon://synchronize"
+                                        press=".onSyncToJira" />
+                                    <Button
+                                        id="btnShowTables"
+                                        text="{i18n>tables}"
+                                        icon="sap-icon://table-view"
+                                        press=".onShowTables" />
+                                    <Button
+                                        id="btnShowCharts"
+                                        text="{i18n>charts}"
+                                        icon="sap-icon://horizontal-bar-chart"
+                                        press=".onShowCharts" />
+                                </OverflowToolbar>
+                            </headerToolbar>
+                            <!-- Columns are generated dynamically in the controller -->
+                            <columns id="dynamicColumns">
+                            </columns>
+                            <items>
+                                <ColumnListItem id="dynamicColumnListItem">
+                                    <!-- Cells are generated dynamically in the controller -->
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </VBox>
+                </Panel>
+
+                <!-- Tables & Charts Info Panel -->
+                <Panel
+                    id="panelStructure"
+                    headerText="{i18n>workbookStructure}"
+                    expandable="true"
+                    expanded="false"
+                    visible="{= !!${app>/selectedItemId}}"
+                    class="sapUiSmallMarginBottom chartTablePanel">
+                    <HBox class="sapUiSmallMargin">
+                        <!-- Tables List -->
+                        <VBox width="50%" class="sapUiSmallMarginEnd">
+                            <Title text="{i18n>tables}" level="H5" class="sapUiSmallMarginBottom" />
+                            <List
+                                id="tablesList"
+                                items="{app>/tables}"
+                                noDataText="{i18n>noTables}">
+                                <StandardListItem
+                                    title="{app>name}"
+                                    description="{= 'Rows: ' + ${app>rows/count}}"
+                                    icon="sap-icon://table-view"
+                                    type="Inactive" />
+                            </List>
+                        </VBox>
+                        <!-- Charts List -->
+                        <VBox width="50%">
+                            <Title text="{i18n>charts}" level="H5" class="sapUiSmallMarginBottom" />
+                            <List
+                                id="chartsList"
+                                items="{app>/charts}"
+                                noDataText="{i18n>noCharts}">
+                                <StandardListItem
+                                    title="{app>name}"
+                                    icon="sap-icon://horizontal-bar-chart"
+                                    type="Inactive" />
+                            </List>
+                        </VBox>
+                    </HBox>
+                </Panel>
+            </VBox>
+
+            <!-- Logged-out placeholder -->
+            <VBox
+                id="loggedOutPlaceholder"
+                visible="{= !${app>/isLoggedIn}}"
+                alignItems="Center"
+                justifyContent="Center"
+                class="sapUiLargeMarginTop">
+                <core:Icon src="sap-icon://person-placeholder" size="4rem" color="#bbb" class="sapUiMediumMarginBottom" />
+                <Title text="{i18n>pleaseLogin}" level="H3" />
+                <Text text="{i18n>pleaseLoginDesc}" class="sapUiSmallMarginTop" />
+            </VBox>
+        </content>
+
+        <footer>
+            <Bar>
+                <contentRight>
+                    <BusyIndicator
+                        id="footerBusy"
+                        visible="{app>/busy}"
+                        size="1rem" />
+                </contentRight>
+            </Bar>
+        </footer>
+    </Page>
+
+</mvc:View>

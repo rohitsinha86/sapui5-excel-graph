@@ -1,0 +1,15 @@
+{
+    "name": "sapui5-excel-graph",
+    "version": "1.0.0",
+    "description": "SAPUI5 application for Excel CRUD operations via Microsoft Graph API on SharePoint",
+    "scripts": {
+        "start": "ui5 serve --open index.html",
+        "build": "ui5 build --clean-dest --include-task=generateManifestBundle",
+        "build:mta": "rimraf resources mta_archives && mbt build",
+        "deploy": "cf deploy mta_archives/*.mtar"
+    },
+    "devDependencies": {
+        "@ui5/cli": "^3.0.0",
+        "rimraf": "^5.0.0"
+    }
+}

@@ -1,0 +1,20 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <SelectDialog
+        id="workbookSelectDialog"
+        title="{i18n>selectWorkbook}"
+        items="{app>/workbooks}"
+        confirm=".onWorkbookSelected"
+        cancel=".onWorkbookDialogCancel"
+        search=".onWorkbookSearch"
+        liveChange=".onWorkbookSearch">
+        <StandardListItem
+            title="{app>name}"
+            description="{= ${app>size} ? (Math.round(${app>size}/1024) + ' KB') : ''}"
+            icon="sap-icon://excel-attachment"
+            type="Active" />
+    </SelectDialog>
+
+</core:FragmentDefinition>

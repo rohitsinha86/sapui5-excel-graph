@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Workbook Manager</title>
+
+    <!-- MSAL.js Browser library -->
+    <script type="text/javascript" src="https://alcdn.msauth.net/browser/2.38.0/js/msal-browser.min.js"
+        crossorigin="anonymous">
+        </script>
+
+    <!-- SAPUI5 Bootstrap -->
+    <script id="sap-ui-bootstrap" src="https://sapui5.hana.ondemand.com/1.120.0/resources/sap-ui-core.js"
+        data-sap-ui-theme="sap_horizon" data-sap-ui-resourceroots='{"sapui5.excelgraph": "./"}'
+        data-sap-ui-compatVersion="edge" data-sap-ui-async="true"
+        data-sap-ui-onInit="module:sap/ui/core/ComponentSupport" data-sap-ui-frameOptions="trusted">
+        </script>
+
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="sapUiBody" role="application">
+    <div data-sap-ui-component data-name="sapui5.excelgraph" data-id="container"
+        data-settings='{"id": "sapui5.excelgraph"}'>
+    </div>
+</body>
+
+</html>

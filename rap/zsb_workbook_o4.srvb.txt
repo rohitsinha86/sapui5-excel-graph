@@ -1,0 +1,17 @@
+*----------------------------------------------------------------------*
+* Service Binding: ZSB_WORKBOOK_O4
+*----------------------------------------------------------------------*
+* Binding Type: OData V4 - UI
+* Service Definition: ZSD_Workbook
+* Service Version: 0001
+*
+* Note: Service Bindings are created via ADT (ABAP Development Tools)
+*       and cannot be represented as pure source code.
+*
+* Steps to create in ADT:
+* 1. Right-click on Service Definition ZSD_Workbook
+* 2. New -> Service Binding
+* 3. Name: ZSB_WORKBOOK_O4
+* 4. Binding Type: OData V4 - UI
+* 5. Activate and Publish
+*----------------------------------------------------------------------*

@@ -1,0 +1,9 @@
+CLASS zbp_i_workbook DEFINITION
+  PUBLIC
+  ABSTRACT
+  FINAL
+  FOR BEHAVIOR OF zi_workbook.
+ENDCLASS.
+
+CLASS zbp_i_workbook IMPLEMENTATION.
+ENDCLASS.
